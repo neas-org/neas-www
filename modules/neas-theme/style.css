@@ -1,7 +1,7 @@
 /*
 Theme Name: NEAS
 Description: Tema do Núcleo Espírita Auta de Souza. Leve, feito para o editor de blocos do WordPress, com as cores e a identidade visual da casa.
-Version: 2.3.0
+Version: 2.4.0
 Requires at least: 6.5
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -142,10 +142,19 @@ img { height: auto; }
 .neas-section-instagram #sb_instagram .sbi_photo { border-radius: 14px; }
 
 /* ---------- Inner pages ---------- */
-.neas-title-band { background: var(--wp--preset--color--light); padding-top: 56px; padding-bottom: 48px; }
-.neas-title-band h1 { margin: 0; font-size: clamp(32px, 4vw, 44px); }
+.neas-page-header { padding-top: 40px; padding-bottom: 0; }
+.neas-page-header h1 { margin: 6px 0 0; font-size: clamp(32px, 4vw, 44px); }
+.neas-page-header .neas-post-date { margin: 12px 0 0; }
+.neas-breadcrumb ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 14px; color: var(--wp--preset--color--muted); }
+.neas-breadcrumb li + li::before { content: "›"; margin-right: 8px; }
+.neas-breadcrumb a { color: var(--wp--preset--color--blue); font-weight: 600; text-decoration: none; }
+.neas-breadcrumb a:hover { text-decoration: underline; }
 .neas-post-date { color: var(--wp--preset--color--muted); font-weight: 600; }
-.neas-content { padding-top: 56px; padding-bottom: 72px; }
+.neas-content { padding-top: 32px; padding-bottom: 72px; }
+/* Pages built from full-width sections: the sections bring their own spacing. */
+.neas-content:has(> .alignfull:first-child:not(.neas-bg-light):not(.neas-bg-cream)) { padding-top: 0; }
+.neas-content > .neas-section:first-child:not(.neas-bg-light):not(.neas-bg-cream) { padding-top: 32px; }
+.neas-content:has(> .alignfull:last-child) { padding-bottom: 0; }
 .neas-post-image { max-width: 960px; margin: 40px auto 0; padding: 0 24px; }
 .neas-post-image img { border-radius: 16px; }
 .neas-post-grid { gap: 28px; }

@@ -134,6 +134,19 @@ function neas_register_blocks() {
 	);
 
 	register_block_type(
+		'neas/breadcrumb',
+		array_merge(
+			$common,
+			array(
+				'title'           => 'Trilha de navegação',
+				'description'     => 'Mostra onde a pessoa está no site (Início › página), com links para voltar.',
+				'icon'            => 'admin-links',
+				'render_callback' => 'neas_render_breadcrumb',
+			)
+		)
+	);
+
+	register_block_type(
 		'neas/map',
 		array_merge(
 			$common,
@@ -268,4 +281,37 @@ function neas_render_map( $attributes ) {
 	$address = ! empty( $attributes['address'] ) ? $attributes['address'] : NEAS_ADDRESS;
 	$src     = 'https://maps.google.com/maps?q=' . rawurlencode( $address ) . '&z=16&output=embed';
 	return '<div class="neas-map"><iframe title="' . esc_attr( 'Mapa: ' . $address ) . '" src="' . esc_url( $src ) . '" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>';
+}
+
+function neas_render_breadcrumb() {
+	$items = array();
+	if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+		// Preview inside the editor, where there is no current page.
+		$items[] = array( 'Título da página', '' );
+	} elseif ( is_front_page() ) {
+		return '';
+	} elseif ( is_singular() ) {
+		$post_id = get_queried_object_id();
+		foreach ( array_reverse( get_post_ancestors( $post_id ) ) as $ancestor_id ) {
+			$items[] = array( get_the_title( $ancestor_id ), get_permalink( $ancestor_id ) );
+		}
+		$items[] = array( get_the_title( $post_id ), '' );
+	} elseif ( is_search() ) {
+		$items[] = array( 'Resultados da busca', '' );
+	} elseif ( is_home() ) {
+		$items[] = array( single_post_title( '', false ) ? single_post_title( '', false ) : 'Notícias', '' );
+	} elseif ( is_archive() ) {
+		$items[] = array( wp_strip_all_tags( get_the_archive_title() ), '' );
+	} else {
+		return '';
+	}
+
+	$html = '<li><a href="' . esc_url( home_url( '/' ) ) . '">Início</a></li>';
+	foreach ( $items as $item ) {
+		list( $label, $url ) = $item;
+		$html .= $url
+			? '<li><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></li>'
+			: '<li aria-current="page">' . esc_html( $label ) . '</li>';
+	}
+	return '<nav class="neas-breadcrumb" aria-label="Você está aqui"><ol>' . $html . '</ol></nav>';
 }

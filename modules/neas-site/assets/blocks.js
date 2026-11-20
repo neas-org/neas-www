@@ -65,6 +65,7 @@
 			textControl( props, 'qr', 'Endereço da imagem do QR Code (opcional)' )
 		];
 	} );
+	registerBlock( 'neas/breadcrumb', 'Trilha de navegação' );
 	registerBlock( 'neas/map', 'Mapa (Google Maps)', function ( props ) {
 		return textControl( props, 'address', 'Endereço' );
 	} );
