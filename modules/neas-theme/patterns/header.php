@@ -34,9 +34,16 @@ $neas_home_url = home_url( '/' );
 
 <!-- wp:group {"className":"neas-menu-area","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"right"}} -->
 <div class="wp-block-group neas-menu-area"><!-- wp:navigation {"overlayMenu":"mobile","className":"neas-menu","layout":{"type":"flex","justifyContent":"right","flexWrap":"wrap"}} -->
-<!-- wp:navigation-link {"label":"A Casa","url":"<?php echo esc_url( home_url( '/neas/' ) ); ?>","kind":"custom"} /-->
+<!-- wp:navigation-submenu {"label":"A Casa","url":"<?php echo esc_url( home_url( '/neas/' ) ); ?>","kind":"custom"} -->
+<!-- wp:navigation-link {"label":"Nossa história","url":"<?php echo esc_url( home_url( '/neas/' ) ); ?>","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Auta de Souza","url":"<?php echo esc_url( home_url( '/auta-de-souza/' ) ); ?>","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Nossa organização","url":"<?php echo esc_url( home_url( '/nossa-organizacao/' ) ); ?>","kind":"custom"} /-->
+<!-- /wp:navigation-submenu -->
 <!-- wp:navigation-link {"label":"Atividades","url":"<?php echo esc_url( home_url( '/atividades-do-neas/' ) ); ?>","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"Palestras","url":"<?php echo esc_url( home_url( '/palestras/' ) ); ?>","kind":"custom"} /-->
+<!-- wp:navigation-submenu {"label":"Palestras","url":"<?php echo esc_url( home_url( '/palestras/' ) ); ?>","kind":"custom"} -->
+<!-- wp:navigation-link {"label":"Programação","url":"<?php echo esc_url( home_url( '/palestras/' ) ); ?>","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Palestras anteriores","url":"<?php echo esc_url( home_url( '/palestras-anteriores/' ) ); ?>","kind":"custom"} /-->
+<!-- /wp:navigation-submenu -->
 <!-- wp:navigation-link {"label":"Evangelização","url":"<?php echo esc_url( home_url( '/#evangelizacao' ) ); ?>","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Contato","url":"<?php echo esc_url( home_url( '/#visite' ) ); ?>","kind":"custom"} /-->
 <!-- /wp:navigation -->

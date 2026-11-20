@@ -1,7 +1,7 @@
 /*
 Theme Name: NEAS
 Description: Tema do Núcleo Espírita Auta de Souza. Leve, feito para o editor de blocos do WordPress, com as cores e a identidade visual da casa.
-Version: 2.5.2
+Version: 2.6.0
 Requires at least: 6.5
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -39,6 +39,12 @@ img { height: auto; }
 .neas-button-donate .wp-block-button__link:hover { background: #E8B200; color: var(--wp--preset--color--ink); }
 .wp-block-navigation__responsive-container.is-menu-open { background: var(--wp--preset--color--white); color: var(--wp--preset--color--ink); padding: 24px; }
 .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content { font-size: 20px; padding: 8px 0; }
+/* Dropdown submenus (A Casa, Palestras) */
+.neas-menu .wp-block-navigation__submenu-icon { margin-left: 0; }
+.neas-menu .wp-block-navigation__submenu-container { border: 1px solid var(--wp--preset--color--border) !important; border-radius: 12px; padding: 8px 0 !important; min-width: 220px !important; box-shadow: 0 12px 32px rgba(31, 35, 64, .12); }
+.neas-menu .wp-block-navigation__submenu-container .wp-block-navigation-item__content { padding: 10px 20px; font-weight: 500; }
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container { border: 0 !important; box-shadow: none; padding: 0 0 8px 16px !important; }
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content { font-size: 17px; padding: 6px 0; }
 
 /* ---------- Buttons ---------- */
 .neas-button-blue .wp-block-button__link { background: var(--wp--preset--color--blue); }

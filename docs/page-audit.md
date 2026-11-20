@@ -25,18 +25,18 @@ arquivos das imagens não existem mais no servidor (mesmo problema da foto antig
 | 14157 | 01 - Início | `/14157-2/` (página inicial atual) | 15373 Início (novo) |
 | 74 | 01 - Página Inicial | `/01-pagina-inicial/` | 15373 (versão de 2021, avisos de palestra online) |
 | 10840 | Palestras Públicas | `/paletras-publicas/` | 15374 Palestras (redirecionar `/paletras-publicas/` → `/palestras/`) |
-| 12755 | Pagamentos, Mensalidades e Doações | `/mensalidades-e-doacoes/` | Seção "Doações" da home (a página antiga está vazia) |
 | 13117 | Atendimento Fraterno | `/atendimento-fraterno/` | Página Atividades, seção `#atendimento` (redirecionar). 5 das 6 imagens estão quebradas; a que sobra é o cartaz do "Alô Fraterno" (atendimento por telefone), que não funciona mais (Nilton, 2026-11-20) |
 
 ## 3. Decidir com o Nilton
 
 | ID | Página | Endereço | Observação |
 |---|---|---|---|
-| 11977 | Curso de Passe 2019 | `/curso-de-passe-2019/` | Material do curso (5 PDFs, 31 vídeos). Ainda é usado? Pode virar uma página de "Materiais de estudo" |
-| 11025–10984 | GEM – Ciclos 2010 a 2017/2018 (8 páginas) | `/cem/gem/ciclo-…/` | Listas de aulas antigas. Arquivo histórico ou apagar? |
-| 12687, 12678, 12722, 12679, 12745, 306 | Loja WooCommerce: Página inicial da loja, Carrinho (2x), Finalizar compra (2x), Minha conta | `/pagina-inicial/`, `/carrinho/`… | **A loja ainda é usada:** vende ingresso do "EME 2025 – Trabalhador – Diarista R$ 65". Se continuar, essas páginas ficam (só uma de cada); se não, sai junto com o WooCommerce (item 7 do checklist) |
-| 12691 | Rascunho: "Mensalidade do associado R$ 5,00" | — | Produto/rascunho da loja; ligado à decisão acima |
-| 12680–12682 | Compra Direta PagSeguro – Boleto (3 páginas) | `/form-dados-do-boleto-cdps/`… | Do PagSeguro, que foi trocado pelo Mercado Pago. Provavelmente apagar |
+| 11977 | Curso de Passe 2019 | `/curso-de-passe-2019/` | Material do curso (5 PDFs, 31 vídeos). **Decidido:** fica como está; depois do lançamento vira parte de uma central "Materiais de estudo" organizada por tipo de estudo |
+| 11025–10984 | GEM – Ciclos 2010 a 2017/2018 (8 páginas) | `/cem/gem/ciclo-…/` | Listas de aulas antigas. **Decidido:** guardar para reaproveitar nos "Materiais de estudo" |
+| 12687, 12678, 12679 | Loja: Página inicial da loja, Carrinho, Finalizar compra (duplicadas, a loja não usa) | `/pagina-inicial/`, `/carrinho/`, `/finalizar-compra/` | **Privadas** desde 2026-11-20 (não refazer a loja nesta versão) |
+| 12722, 12745, 306, 12755 | Loja em uso: Meu carrinho, Finalizar compra, Minha conta, vitrine "Pagamentos, Mensalidades e Doações" | `/meu-carrinho/`… | **Continuam públicas:** as doações pelo produto "Doações" ainda acontecem (última em 2026-10). Os 4 ingressos do EME 2025 ficaram privados |
+| 12691 | Rascunho: "Mensalidade do associado R$ 5,00" | — | Rascunho; o produto "Mensalidade do associado" não tem pedidos desde 2023-04 |
+| 12680–12682 | Compra Direta PagSeguro – Boleto (3 páginas) | `/form-dados-do-boleto-cdps/`… | **Privadas** desde 2026-11-20; apagar só depois do lançamento |
 
 ## 4. Apagar depois do lançamento (sem utilidade)
 

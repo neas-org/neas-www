@@ -33,9 +33,12 @@ páginas e âncoras (`#palestras`, `#doe`…).
     prefere mostrar as gravações de palestras numa página própria).
   - Cabeçalho das páginas internas (modelos page/single/archive/index/search): trilha `neas/breadcrumb` + título,
     sem faixa colorida (`.neas-page-header`). As páginas não terminam com links de navegação ("→");
-    a navegação fica na trilha e no menu do topo, que será revisto quando todas as páginas estiverem prontas.
+    a navegação fica na trilha e no menu do topo.
+  - Menu do topo (`patterns/header.php`): A Casa ▸ (Nossa história, Auta de Souza, Nossa organização) · Atividades ·
+    Palestras ▸ (Programação, Palestras anteriores) · Evangelização (`/#evangelizacao`) · Contato (`/#visite`) · botão Doe com Pix.
+    Menu e rodapé usam os endereços finais (`/neas/`, `/auta-de-souza/`, `/atividades-do-neas/`, `/nossa-organizacao/`).
   - `patterns/auta-de-souza.php` existe mas não é usado na home (o Nilton preferiu a seção "Nossa história").
-- `modules/neas-site/` — plugin (v2.3.1), slug `neas-site`; código em `includes/`
+- `modules/neas-site/` — plugin (v2.4.0), slug `neas-site`; código em `includes/`
   (`lectures.php`, `blocks.php`, `recordings.php`, `instagram.php`, `preview.php`):
   - Tipo de post `neas_lecture` (REST `wp/v2/lectures`, URL `/palestra/...`; título = tema; metas
     `neas_date` Y-m-d, `neas_time` H:i, `neas_speaker`, `neas_recording_url` = link do reel no Instagram),
@@ -53,7 +56,8 @@ páginas e âncoras (`#palestras`, `#doe`…).
   - Fallback de `[instagram-feed]`: não mostra nada a visitantes enquanto o Smash Balloon não estiver instalado.
   - **Modo prévia**: `?neas_preview=1` (cookie `neas_preview`) — para usuários logados com `edit_pages`,
     troca o tema para `neas-theme`, usa a página `inicio` como página inicial e remove o prefixo "Privado:".
-    Visitantes não são afetados. `?neas_preview=0` sai. Há botão na barra de admin
+    Visitantes não são afetados. `?neas_preview=0` sai. Na prévia, links para os endereços finais abrem as versões
+    "-nova" (`neas_preview_link_map()` em `preview.php`; inclua ali cada página nova). Há botão na barra de admin
     ("Ver o site com o tema novo" / "Sair da prévia").
 - `content/pages/<slug>.html` — cópia do conteúdo (HTML de blocos) das páginas novas, exportada do site.
 - `docs/page-audit.md` — levantamento das páginas antigas (remodelar / substituídas / decidir / apagar
@@ -94,6 +98,12 @@ páginas e âncoras (`#palestras`, `#doe`…).
 ## Pendências
 - Token do Instagram ainda com permissões a mais (publicar, mensagens, anúncios): gerar um só com
   `instagram_basic`, trocar no `.env` e na tela Palestras → Instagram, revogar o antigo.
+- **Doações pelo WooCommerce continuam ativas** (produto "Doações", vitrine 12755 `/mensalidades-e-doacoes/`, carrinho 12722,
+  finalizar compra 12745, minha conta 306; última doação em 2026-10). A home nova só mostra Pix: decidir antes do lançamento se
+  entra um link para doar com cartão/boleto. Em 2026-11-20 ficaram privados, a pedido do Nilton: os 4 ingressos do EME 2025,
+  as páginas duplicadas 12678/12679/12687 e as do PagSeguro 12680–12682 (nada apagado).
+- Ideias para depois do lançamento: "Materiais de estudo" (central de downloads organizada por tipo de estudo, reaproveitando o
+  Curso de Passe 2019 e os ciclos do GEM); política de privacidade (LGPD) — o Nilton não quer agora.
 - Receber do Nilton: estatuto e regimentos internos em PDF (os de 2017/2018 sumiram do servidor) para a página Nossa organização; QR code do Pix (seção Doações), foto dos trabalhadores (seção "Nossa história"),
   fotos melhores da história (as da pág. 15405 foram recortadas dos slides do vídeo dos 40 anos, baixa resolução),
   prints do site da FEB (febnet.org.br) como inspiração.
@@ -109,10 +119,11 @@ páginas e âncoras (`#palestras`, `#doe`…).
 2. Ativar o tema `neas-theme`.
 3. Publicar 15373 (renomear para "Início") e definir como página inicial; publicar 15374.
 4. Passar o conteúdo de 15384 → 57, 15405 → 45, 15418 → 69 e 15432 → 62 (Administração; decidir se o endereço vira `/nossa-organizacao/`); apagar 15384, 15405, 15418 e 15432.
-   Redirecionar as páginas das coordenadorias (`/ccg/`, `/ceme/`, `/cesde/`, `/cecj/`, `/ced/`, `/cae-2/`, `/caps/`, `/ctg/`, `/cpt/`, `/cem/`, `/cem/gem/`) para `#coordenadorias`.
+   A 62 passa a ter o slug `nossa-organizacao` (o menu já aponta para lá); redirecionar `/administracao/` (o WordPress não redireciona slug antigo de página).
+   Redirecionar `/atendimento-fraterno/` → `/atividades-do-neas/#atendimento` e as páginas das coordenadorias (`/ccg/`, `/ceme/`, `/cesde/`, `/cecj/`, `/ced/`, `/cae-2/`, `/caps/`, `/ctg/`, `/cpt/`, `/cem/`, `/cem/gem/`) para `#coordenadorias`.
 5. Redirecionar `/paletras-publicas/` → `/palestras/`.
 6. Instalar e conectar Smash Balloon Instagram Feed (@neautadesouza) e trocar o shortcode pelo bloco.
-7. Verificar se o WooCommerce é usado; desativar o que não for (BuildPress, SiteOrigin, WooCommerce).
+7. Desativar BuildPress e SiteOrigin. O WooCommerce fica (doações).
 8. Apagar a cópia do WP Staging em `/grissom/`.
 9. Sugerir atualizar o PHP (7.4 está sem suporte).
 10. Opcional: revogar a senha de aplicativo usada no desenvolvimento.

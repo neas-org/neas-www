@@ -89,6 +89,40 @@ add_filter(
 	}
 );
 
+/*
+ * Links use the final addresses (after the launch). During the preview, the
+ * pages that still have a private "-nova" version open that version instead.
+ */
+function neas_preview_link_map() {
+	return array(
+		'neas'               => 'neas-nova',
+		'auta-de-souza'      => 'auta-de-souza-nova',
+		'atividades-do-neas' => 'atividades-do-neas-nova',
+		'nossa-organizacao'  => 'nossa-organizacao-nova',
+		'administracao'      => 'nossa-organizacao-nova',
+	);
+}
+
+add_filter(
+	'render_block',
+	function ( $content ) {
+		if ( ! neas_is_preview_active() || false === strpos( $content, 'href=' ) ) {
+			return $content;
+		}
+		$home    = preg_quote( untrailingslashit( home_url() ), '#' );
+		$slugs   = implode( '|', array_map( 'preg_quote', array_keys( neas_preview_link_map() ) ) );
+		$pattern = '#href="(' . $home . ')/(' . $slugs . ')/([^"]*)"#';
+		return preg_replace_callback(
+			$pattern,
+			function ( $match ) {
+				$map = neas_preview_link_map();
+				return 'href="' . $match[1] . '/' . $map[ $match[2] ] . '/' . $match[3] . '"';
+			},
+			$content
+		);
+	}
+);
+
 // The old lectures address leads to the new page.
 add_action(
 	'template_redirect',
