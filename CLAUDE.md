@@ -75,7 +75,7 @@ páginas e âncoras (`#palestras`, `#doe`…).
 | 15374 | "Palestras" — privada, slug `palestras` |
 | 15400 | "Palestras anteriores" — privada, slug `palestras-anteriores` |
 | 15405 | "Nossa história (nova versão)" — privada, slug `neas-nova` (vídeo 55 anos + linha do tempo com o texto original da pág. 45) |
-| 15418 | "Atividades do NEAS (nova versão)" — privada, slug `atividades-do-neas-nova` (dados da pág. 69 reorganizados em cartões por grupo) |
+| 15418 | "Atividades do NEAS (nova versão)" — privada, slug `atividades-do-neas-nova` (cartões por grupo; horários conforme a tabela "Nossas atividades" de 2026-11-20) |
 | 45 | Página antiga "NEAS" (`/neas/`, pública; 6 fotos de 2017 quebradas) |
 | 15384 | "Auta de Souza (nova versão)" — privada, slug `auta-de-souza-nova` (retrato + texto original da pág. 57) |
 | 15383 | Mídia: retrato de Auta de Souza |
