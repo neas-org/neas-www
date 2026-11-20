@@ -13,7 +13,6 @@ arquivos das imagens não existem mais no servidor (mesmo problema da foto antig
 | 45 | NEAS (Nossa História) | `/neas/` | Menu. 6 fotos quebradas; vídeo "NEAS 40 Anos – Parte 1" funciona | **Feito:** nova versão privada 15405 (`/neas-nova/`), com o vídeo dos 55 anos em destaque, linha do tempo com o texto original e o vídeo dos 40 anos. Faltam as fotos. No lançamento: passar o conteúdo para a 45 |
 | 57 | Auta de Souza | `/auta-de-souza/` | Menu. Foto quebrada | **Feito:** nova versão privada 15384 |
 | 69 | Atividades do NEAS | `/atividades-do-neas/` | Menu; a home nova aponta para ela | **Feito:** nova versão privada 15418 (`/atividades-do-neas-nova/`), em cartões por grupo. Horários atualizados pela tabela "Nossas atividades" enviada pelo Nilton em 2026-11-20 (fonte da verdade) |
-| 13117 | Atendimento Fraterno | `/atendimento-fraterno/` | O conteúdo são só 6 imagens, sem texto | Remodelar em texto (o que é, horários, como funciona) |
 | 62 | Administração | `/administracao/` | Menu. Texto curto + organograma em PDF | **Feito:** nova versão privada 15432 (`/nossa-organizacao-nova/`): organograma refeito em blocos (Diretoria Executiva ao lado dos conselhos, como corrigido pelo Nilton), Presidência e coordenadorias por área. Os PDFs (estatuto, regimentos, organograma) não existem mais no servidor |
 | 138, 158, 168, 172, 589–594 | Coordenadorias: CCG, CEME, CESDE, CECJ, CED, CAE, CAPS, CTG, CPT, CEM | `/ccg/`, `/ceme/`… | Textos curtos ("Nossos objetivos") + PDF | **Feito:** cartões na 15432 (objetivos reescritos; CTI e ASJ incluídas). Redirecionar para `#coordenadorias` no lançamento |
 | 10977 | GEM (Grupo de Estudo da Mediunidade) | `/cem/gem/` | Texto curto | **Feito:** dentro do cartão da CEM na 15432 |
@@ -27,6 +26,7 @@ arquivos das imagens não existem mais no servidor (mesmo problema da foto antig
 | 74 | 01 - Página Inicial | `/01-pagina-inicial/` | 15373 (versão de 2021, avisos de palestra online) |
 | 10840 | Palestras Públicas | `/paletras-publicas/` | 15374 Palestras (redirecionar `/paletras-publicas/` → `/palestras/`) |
 | 12755 | Pagamentos, Mensalidades e Doações | `/mensalidades-e-doacoes/` | Seção "Doações" da home (a página antiga está vazia) |
+| 13117 | Atendimento Fraterno | `/atendimento-fraterno/` | Página Atividades, seção `#atendimento` (redirecionar). 5 das 6 imagens estão quebradas; a que sobra é o cartaz do "Alô Fraterno" (atendimento por telefone), que não funciona mais (Nilton, 2026-11-20) |
 
 ## 3. Decidir com o Nilton
 
