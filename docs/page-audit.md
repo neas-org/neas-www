@@ -14,9 +14,9 @@ arquivos das imagens não existem mais no servidor (mesmo problema da foto antig
 | 57 | Auta de Souza | `/auta-de-souza/` | Menu. Foto quebrada | **Feito:** nova versão privada 15384 |
 | 69 | Atividades do NEAS | `/atividades-do-neas/` | Menu; a home nova aponta para ela | **Feito:** nova versão privada 15418 (`/atividades-do-neas-nova/`), em cartões por grupo. Horários atualizados pela tabela "Nossas atividades" enviada pelo Nilton em 2026-11-20 (fonte da verdade) |
 | 13117 | Atendimento Fraterno | `/atendimento-fraterno/` | O conteúdo são só 6 imagens, sem texto | Remodelar em texto (o que é, horários, como funciona) |
-| 62 | Administração | `/administracao/` | Menu. Texto curto + organograma em PDF | Juntar com as coordenadorias numa página só, "Nossa organização" |
-| 138, 158, 168, 172, 589–594 | Coordenadorias: CCG, CEME, CESDE, CECJ, CED, CAE, CAPS, CTG, CPT, CEM | `/ccg/`, `/ceme/`… | Textos curtos ("Nossos objetivos") + PDF | Virar seções da página "Nossa organização"; os PDFs continuam como anexo |
-| 10977 | GEM (Grupo de Estudo da Mediunidade) | `/cem/gem/` | Texto curto | Seção dentro da CEM na página "Nossa organização" |
+| 62 | Administração | `/administracao/` | Menu. Texto curto + organograma em PDF | **Feito:** nova versão privada 15432 (`/nossa-organizacao-nova/`): organograma refeito em blocos (Diretoria Executiva ao lado dos conselhos, como corrigido pelo Nilton), Presidência e coordenadorias por área. Os PDFs (estatuto, regimentos, organograma) não existem mais no servidor |
+| 138, 158, 168, 172, 589–594 | Coordenadorias: CCG, CEME, CESDE, CECJ, CED, CAE, CAPS, CTG, CPT, CEM | `/ccg/`, `/ceme/`… | Textos curtos ("Nossos objetivos") + PDF | **Feito:** cartões na 15432 (objetivos reescritos; CTI e ASJ incluídas). Redirecionar para `#coordenadorias` no lançamento |
+| 10977 | GEM (Grupo de Estudo da Mediunidade) | `/cem/gem/` | Texto curto | **Feito:** dentro do cartão da CEM na 15432 |
 | 12683 | Política de privacidade | `/politica-de-privacidade-cdps/` | Texto-modelo em inglês | Escrever uma política de privacidade de verdade, em português (LGPD) |
 
 ## 2. Já substituídas pelas páginas novas (apagar ou redirecionar depois do lançamento)

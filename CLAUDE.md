@@ -79,6 +79,7 @@ páginas e âncoras (`#palestras`, `#doe`…).
 | 15400 | "Palestras anteriores" — privada, slug `palestras-anteriores` |
 | 15405 | "Nossa história (nova versão)" — privada, slug `neas-nova` (vídeo 55 anos + linha do tempo com o texto original da pág. 45) |
 | 15418 | "Atividades do NEAS (nova versão)" — privada, slug `atividades-do-neas-nova` (cartões por grupo; horários conforme a tabela "Nossas atividades" de 2026-11-20) |
+| 15432 | "Nossa organização (nova versão)" — privada, slug `nossa-organizacao-nova` (pág. 62 + coordenadorias: organograma em blocos, Diretoria, 12 coordenadorias por área; nomes de 2017, o Nilton atualiza) |
 | 45 | Página antiga "NEAS" (`/neas/`, pública; 6 fotos de 2017 quebradas) |
 | 15384 | "Auta de Souza (nova versão)" — privada, slug `auta-de-souza-nova` (retrato + texto original da pág. 57) |
 | 15383 | Mídia: retrato de Auta de Souza |
@@ -93,7 +94,7 @@ páginas e âncoras (`#palestras`, `#doe`…).
 ## Pendências
 - Token do Instagram ainda com permissões a mais (publicar, mensagens, anúncios): gerar um só com
   `instagram_basic`, trocar no `.env` e na tela Palestras → Instagram, revogar o antigo.
-- Receber do Nilton: QR code do Pix (seção Doações), foto dos trabalhadores (seção "Nossa história"),
+- Receber do Nilton: estatuto e regimentos internos em PDF (os de 2017/2018 sumiram do servidor) para a página Nossa organização; QR code do Pix (seção Doações), foto dos trabalhadores (seção "Nossa história"),
   fotos melhores da história (as da pág. 15405 foram recortadas dos slides do vídeo dos 40 anos, baixa resolução),
   prints do site da FEB (febnet.org.br) como inspiração.
 - Após mudanças no tema/plugin: `./build.sh` e o Nilton envia o zip em Plugins/Temas → Adicionar novo →
@@ -107,7 +108,8 @@ páginas e âncoras (`#palestras`, `#doe`…).
 1. Backup (Backuply).
 2. Ativar o tema `neas-theme`.
 3. Publicar 15373 (renomear para "Início") e definir como página inicial; publicar 15374.
-4. Passar o conteúdo de 15384 → 57, 15405 → 45 e 15418 → 69; apagar 15384, 15405 e 15418.
+4. Passar o conteúdo de 15384 → 57, 15405 → 45, 15418 → 69 e 15432 → 62 (Administração; decidir se o endereço vira `/nossa-organizacao/`); apagar 15384, 15405, 15418 e 15432.
+   Redirecionar as páginas das coordenadorias (`/ccg/`, `/ceme/`, `/cesde/`, `/cecj/`, `/ced/`, `/cae-2/`, `/caps/`, `/ctg/`, `/cpt/`, `/cem/`, `/cem/gem/`) para `#coordenadorias`.
 5. Redirecionar `/paletras-publicas/` → `/palestras/`.
 6. Instalar e conectar Smash Balloon Instagram Feed (@neautadesouza) e trocar o shortcode pelo bloco.
 7. Verificar se o WooCommerce é usado; desativar o que não for (BuildPress, SiteOrigin, WooCommerce).
