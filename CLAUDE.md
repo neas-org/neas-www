@@ -60,6 +60,8 @@ páginas e âncoras (`#palestras`, `#doe`…).
     "-nova" (`neas_preview_link_map()` em `preview.php`; inclua ali cada página nova). Há botão na barra de admin
     ("Ver o site com o tema novo" / "Sair da prévia").
 - `content/pages/<slug>.html` — cópia do conteúdo (HTML de blocos) das páginas novas, exportada do site.
+- `docs/post-audit.md` — levantamento dos 271 posts (2010–2018, quase todos registros de aulas do estudo da mediunidade;
+  anexos perdidos). `content/posts-archive.json` guarda o texto de todos, para reaproveitar depois.
 - `docs/page-audit.md` — levantamento das páginas antigas (remodelar / substituídas / decidir / apagar
   depois do lançamento). Nada é apagado antes do lançamento.
 - `build.sh` — gera `dist/<módulo>.zip` (a pasta dentro do zip = slug que o WordPress usa).
