@@ -1,7 +1,7 @@
 /*
 Theme Name: NEAS
 Description: Tema do Núcleo Espírita Auta de Souza. Leve, feito para o editor de blocos do WordPress, com as cores e a identidade visual da casa.
-Version: 2.5.1
+Version: 2.5.2
 Requires at least: 6.5
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -211,7 +211,7 @@ img { height: auto; }
 .neas-org-row-sub::after { left: calc((100% - var(--gap)) / 4); right: calc((100% - var(--gap)) / 4); }
 .neas-org-row > .neas-org-node::before { content: ""; position: absolute; left: 50%; top: -26px; height: 24px; border-left: 2px solid var(--wp--preset--color--blue); }
 .neas-area-title { margin-top: 48px !important; margin-bottom: 16px !important; }
-.neas-section h2 + .neas-subtitle + .neas-area-title { margin-top: 24px !important; }
+.neas-section h2 + .neas-subtitle + .neas-area-title, .neas-section h2 + .neas-area-title { margin-top: 24px !important; }
 
 /* ---------- Mobile ---------- */
 @media (max-width: 781px) {
