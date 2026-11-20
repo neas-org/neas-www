@@ -35,7 +35,7 @@ páginas e âncoras (`#palestras`, `#doe`…).
     sem faixa colorida (`.neas-page-header`). As páginas não terminam com links de navegação ("→");
     a navegação fica na trilha e no menu do topo, que será revisto quando todas as páginas estiverem prontas.
   - `patterns/auta-de-souza.php` existe mas não é usado na home (o Nilton preferiu a seção "Nossa história").
-- `modules/neas-site/` — plugin (v2.3.0), slug `neas-site`; código em `includes/`
+- `modules/neas-site/` — plugin (v2.3.1), slug `neas-site`; código em `includes/`
   (`lectures.php`, `blocks.php`, `recordings.php`, `instagram.php`, `preview.php`):
   - Tipo de post `neas_lecture` (REST `wp/v2/lectures`, URL `/palestra/...`; título = tema; metas
     `neas_date` Y-m-d, `neas_time` H:i, `neas_speaker`, `neas_recording_url` = link do reel no Instagram),

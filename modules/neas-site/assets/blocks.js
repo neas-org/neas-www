@@ -65,7 +65,31 @@
 			textControl( props, 'qr', 'Endereço da imagem do QR Code (opcional)' )
 		];
 	} );
-	registerBlock( 'neas/breadcrumb', 'Trilha de navegação' );
+	// The breadcrumb is drawn in the editor itself: the server preview has no current page.
+	wp.blocks.registerBlockType( 'neas/breadcrumb', {
+		title: 'Trilha de navegação',
+		usesContext: [ 'postId', 'postType' ],
+		edit: function ( props ) {
+			var title = wp.data.useSelect( function ( select ) {
+				var postId = props.context.postId;
+				var postType = props.context.postType;
+				if ( ! postId || ! postType ) {
+					return '';
+				}
+				var record = select( 'core' ).getEditedEntityRecord( 'postType', postType, postId );
+				return record && record.title ? record.title : '';
+			}, [ props.context.postId, props.context.postType ] );
+			return el( 'nav', useBlockProps( { className: 'neas-breadcrumb' } ),
+				el( 'ol', null,
+					el( 'li', null, el( 'a', { href: '#' }, 'Início' ) ),
+					el( 'li', null, title || 'Título da página' )
+				)
+			);
+		},
+		save: function () {
+			return null;
+		}
+	} );
 	registerBlock( 'neas/map', 'Mapa (Google Maps)', function ( props ) {
 		return textControl( props, 'address', 'Endereço' );
 	} );

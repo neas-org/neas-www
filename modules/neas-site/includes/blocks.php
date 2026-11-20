@@ -28,7 +28,7 @@ function neas_register_blocks() {
 	wp_register_script(
 		'neas-site-blocks',
 		NEAS_SITE_URL . 'assets/blocks.js',
-		array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-server-side-render' ),
+		array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-data', 'wp-server-side-render' ),
 		NEAS_SITE_VERSION,
 		true
 	);
@@ -141,6 +141,7 @@ function neas_register_blocks() {
 				'title'           => 'Trilha de navegação',
 				'description'     => 'Mostra onde a pessoa está no site (Início › página), com links para voltar.',
 				'icon'            => 'admin-links',
+				'uses_context'    => array( 'postId', 'postType' ),
 				'render_callback' => 'neas_render_breadcrumb',
 			)
 		)
@@ -283,15 +284,17 @@ function neas_render_map( $attributes ) {
 	return '<div class="neas-map"><iframe title="' . esc_attr( 'Mapa: ' . $address ) . '" src="' . esc_url( $src ) . '" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>';
 }
 
-function neas_render_breadcrumb() {
-	$items = array();
-	if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
-		// Preview inside the editor, where there is no current page.
-		$items[] = array( 'Título da página', '' );
-	} elseif ( is_front_page() ) {
+function neas_render_breadcrumb( $attributes = array(), $content = '', $block = null ) {
+	if ( is_front_page() ) {
 		return '';
-	} elseif ( is_singular() ) {
+	}
+	$post_id = ( $block && ! empty( $block->context['postId'] ) ) ? (int) $block->context['postId'] : 0;
+	if ( ! $post_id && is_singular() ) {
 		$post_id = get_queried_object_id();
+	}
+
+	$items = array();
+	if ( $post_id ) {
 		foreach ( array_reverse( get_post_ancestors( $post_id ) ) as $ancestor_id ) {
 			$items[] = array( get_the_title( $ancestor_id ), get_permalink( $ancestor_id ) );
 		}
