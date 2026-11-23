@@ -38,12 +38,16 @@ páginas e âncoras (`#palestras`, `#doe`…).
     Palestras ▸ (Programação `/palestras/`, Gravações `/gravacoes/`) · Evangelização (`/#evangelizacao`) · Contato (`/#visite`) · botão Doe com Pix.
     Menu e rodapé usam os endereços finais (`/neas/`, `/auta-de-souza/`, `/atividades-do-neas/`, `/nossa-organizacao/`).
   - `patterns/auta-de-souza.php` existe mas não é usado na home (o Nilton preferiu a seção "Nossa história").
-- `modules/neas-site/` — plugin (v2.4.1), slug `neas-site`; código em `includes/`
-  (`lectures.php`, `blocks.php`, `recordings.php`, `instagram.php`, `preview.php`):
+- `modules/neas-site/` — plugin (v2.5.0), slug `neas-site`; código em `includes/`
+  (`lectures.php`, `blocks.php`, `recordings.php`, `import.php`, `instagram.php`, `preview.php`):
   - Tipo de post `neas_lecture` (REST `wp/v2/lectures`, URL `/palestra/...`; título = tema; metas
     `neas_date` Y-m-d, `neas_time` H:i, `neas_speaker`, `neas_recording_url` = link do reel no Instagram),
     editor clássico com caixa "Dados da palestra",
     colunas no admin.
+  - **Importar planilha** (`import.php`, Palestras → Importar planilha): lê o .xlsx da grade anual (abas "Nov26", "Dez26"…;
+    só o primeiro bloco de colunas "DT / HR" · "EXPOSITORES" · "TÍTULO"; instituição na linha de baixo vira "Nome (FEP)"),
+    .csv ou linhas coladas; prévia editável; mesma data+horário atualiza em vez de duplicar. Sem dependências (ZipArchive + DOM).
+    Abas de semanas especiais ("SemanaKardec"…) podem ter data "04.10" e não dizer o ano: usa o ano atual.
   - Blocos dinâmicos (ServerSideRender, sem build): `neas/next-lecture`, `neas/upcoming-lectures {count}`,
     `neas/lecture-schedule`, `neas/past-lectures {count}` (palestras passadas com gravação, embed do
     Instagram), `neas/pix {key, display, qr}`, `neas/map {address}`, `neas/breadcrumb` (trilha "Início › página", usada nos modelos do tema). Sem shortcodes.
@@ -92,6 +96,7 @@ páginas e âncoras (`#palestras`, `#doe`…).
 | 57 | Página antiga "Auta de Souza" (pública; foto de 2017 quebrada) |
 | 14157 | Página inicial antiga "01 - Início" |
 | 15395–15398 | Palestras cadastradas (tipo `neas_lecture`; export em `content/lectures.json`) |
+| 15452–15473 | Palestras de 24/11 a 31/12/2026, importadas da planilha "GRADE 2026.xlsx" em 2026-11-23 |
 | 15377–15380 | Palestras antigas (tipo `palestra`), na lixeira |
 
 - Pix (BR Code validado, CRC ok):
