@@ -38,7 +38,7 @@ páginas e âncoras (`#palestras`, `#doe`…).
     Palestras ▸ (Programação `/palestras/`, Gravações `/gravacoes/`) · Evangelização (`/#evangelizacao`) · Contato (`/#visite`) · botão Doe com Pix.
     Menu e rodapé usam os endereços finais (`/neas/`, `/auta-de-souza/`, `/atividades-do-neas/`, `/nossa-organizacao/`).
   - `patterns/auta-de-souza.php` existe mas não é usado na home (o Nilton preferiu a seção "Nossa história").
-- `modules/neas-site/` — plugin (v2.6.0), slug `neas-site`; código em `includes/`
+- `modules/neas-site/` — plugin (v2.6.1), slug `neas-site`; código em `includes/`
   (`lectures.php`, `blocks.php`, `recordings.php`, `import.php`, `instagram.php`, `preview.php`, `redirects.php`):
   - **Redirecionamentos** (`redirects.php`, 301): endereços antigos → novos (`/administracao/`, `/paletras-publicas/`,
     `/atendimento-fraterno/`, coordenadorias e `/cem/gem/` → `/nossa-organizacao/#coordenadorias`).
@@ -107,10 +107,10 @@ páginas e âncoras (`#palestras`, `#doe`…).
 ## Pendências
 - Token do Instagram ainda com permissões a mais (publicar, mensagens, anúncios): gerar um só com
   `instagram_basic`, trocar no `.env` e na tela Palestras → Instagram, revogar o antigo.
-- **Doações pelo WooCommerce continuam ativas** (produto "Doações", vitrine 12755 `/mensalidades-e-doacoes/`, carrinho 12722,
-  finalizar compra 12745, minha conta 306; última doação em 2026-10). A home nova só mostra Pix: decidir antes do lançamento se
-  entra um link para doar com cartão/boleto. Em 2026-11-20 ficaram privados, a pedido do Nilton: os 4 ingressos do EME 2025,
-  as páginas duplicadas 12678/12679/12687 e as do PagSeguro 12680–12682 (nada apagado).
+- **Loja (WooCommerce) privada desde 2026-11-23**, a pedido do Nilton: produtos "Doações" e "Mensalidade do associado",
+  vitrine 12755 (`/mensalidades-e-doacoes/` redireciona para `/#doe`), carrinho 12722, finalizar compra 12745, minha conta 306,
+  além dos ingressos do EME 2025, das duplicadas 12678/12679/12687 e das páginas do PagSeguro 12680–12682. Até 2026-10 havia
+  doações pelo cartão; hoje só o Pix aparece no site. Política de privacidade 12683 (modelo em inglês) também privada.
 - Ideias para depois do lançamento: "Materiais de estudo" (central de downloads organizada por tipo de estudo, reaproveitando o
   Curso de Passe 2019 e os ciclos do GEM); política de privacidade (LGPD) — o Nilton não quer agora.
 - Receber do Nilton: estatuto e regimentos internos em PDF (os de 2017/2018 sumiram do servidor) para a página Nossa organização; QR code do Pix (seção Doações), foto dos trabalhadores (seção "Nossa história"),

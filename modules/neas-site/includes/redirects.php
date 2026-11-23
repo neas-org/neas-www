@@ -19,6 +19,8 @@ function neas_redirect_map() {
 		'palestras-anteriores' => '/gravacoes/',
 		'administracao'        => '/nossa-organizacao/',
 		'atendimento-fraterno' => '/atividades-do-neas/#atendimento',
+		// The donation shop is private for now; its page is WooCommerce's shop and would show an empty list.
+		'mensalidades-e-doacoes' => '/#doe',
 		'ccg'                  => $organization,
 		'ceme'                 => $organization,
 		'cesde'                => $organization,
