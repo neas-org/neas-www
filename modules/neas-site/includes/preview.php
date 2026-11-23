@@ -123,21 +123,6 @@ add_filter(
 	}
 );
 
-// The old lectures address leads to the new page.
-add_action(
-	'template_redirect',
-	function () {
-		if ( ! neas_is_preview_active() || ! is_404() ) {
-			return;
-		}
-		$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '', PHP_URL_PATH ), '/' );
-		if ( 'paletras-publicas' === $path ) {
-			wp_safe_redirect( home_url( '/palestras/' ) );
-			exit;
-		}
-	}
-);
-
 // Admin bar button to enter and leave the preview.
 add_action(
 	'admin_bar_menu',

@@ -5,8 +5,8 @@ para que voluntários continuem publicando conteúdo. O responsável (Nilton) é
 explique passo a passo, em português, sem jargão.
 
 ## Regras de trabalho
-- **Nada pode ficar visível para visitantes até o lançamento.** As páginas novas são *privadas*;
-  o tema novo está instalado mas **não ativado**. Pergunte antes de alterar qualquer conteúdo público.
+- **O site novo foi lançado em 2026-11-23** (tema `neas-theme` ativo, páginas novas públicas). Agora tudo é
+  público: pergunte antes de alterar qualquer conteúdo do site.
 - **O WordPress é a fonte da verdade dos textos.** O Nilton edita as páginas no painel. Antes de
   qualquer mudança numa página, baixe o conteúdo atual do site (`context=edit`, campo `content.raw`),
   atualize `content/pages/`, faça commit, e só então altere o trecho pedido. Nunca regenere a página
@@ -38,8 +38,10 @@ páginas e âncoras (`#palestras`, `#doe`…).
     Palestras ▸ (Programação `/palestras/`, Gravações `/gravacoes/`) · Evangelização (`/#evangelizacao`) · Contato (`/#visite`) · botão Doe com Pix.
     Menu e rodapé usam os endereços finais (`/neas/`, `/auta-de-souza/`, `/atividades-do-neas/`, `/nossa-organizacao/`).
   - `patterns/auta-de-souza.php` existe mas não é usado na home (o Nilton preferiu a seção "Nossa história").
-- `modules/neas-site/` — plugin (v2.5.0), slug `neas-site`; código em `includes/`
-  (`lectures.php`, `blocks.php`, `recordings.php`, `import.php`, `instagram.php`, `preview.php`):
+- `modules/neas-site/` — plugin (v2.6.0), slug `neas-site`; código em `includes/`
+  (`lectures.php`, `blocks.php`, `recordings.php`, `import.php`, `instagram.php`, `preview.php`, `redirects.php`):
+  - **Redirecionamentos** (`redirects.php`, 301): endereços antigos → novos (`/administracao/`, `/paletras-publicas/`,
+    `/atendimento-fraterno/`, coordenadorias e `/cem/gem/` → `/nossa-organizacao/#coordenadorias`).
   - Tipo de post `neas_lecture` (REST `wp/v2/lectures`, URL `/palestra/...`; título = tema; metas
     `neas_date` Y-m-d, `neas_time` H:i, `neas_speaker`, `neas_recording_url` = link do reel no Instagram),
     editor clássico com caixa "Dados da palestra",
@@ -121,7 +123,23 @@ páginas e âncoras (`#palestras`, `#doe`…).
   atualizadas. Falta: o Nilton validar a prévia; depois apagar o tema antigo `neas` (mantido por
   segurança) e `tools/migrate-names.py`.
 
-## Checklist do lançamento
+## Lançamento (2026-11-23)
+Feito: backup (Nilton), tema `neas-theme` ativado (Nilton), SiteOrigin Page Builder desativado, conteúdo passado para as
+páginas originais (15405 → 45 "Nossa história", 15384 → 57, 15418 → 69, 15432 → 62 "Nossa organização" com slug
+`nossa-organizacao`), 15373 publicada como "Início" e definida como página inicial, 15374 e 15400 publicadas.
+Cópia do conteúdo antigo das páginas 45, 57, 62, 69 e 14157 em `content/old-pages/`.
+
+**Desde o lançamento, as páginas de verdade são 45, 57, 62 e 69** (as cópias 15384, 15405, 15418 e 15432 continuam
+privadas até a limpeza; `content/pages/<slug>-nova.html` corresponde a elas). Antes de editar, baixe da página de verdade.
+
+Falta:
+1. O Nilton enviar o plugin v2.6.0 (redirecionamentos).
+2. Limpeza (nada foi apagado ainda): cópias "-nova", página inicial antiga 14157, demonstrações do BuildPress (páginas e
+   posts), itens do levantamento marcados para sair; desinstalar BuildPress, SiteOrigin e SiteOrigin Widgets Bundle;
+   apagar `/grissom/` (WP Staging) e `tools/migrate-names.py`; o modo prévia (`preview.php`) pode sair.
+3. Segurança: novo token do Instagram só com `instagram_basic`; revogar a senha de aplicativo exposta; PHP 7.4 → atual.
+
+## Checklist do lançamento (original)
 1. Backup (Backuply).
 2. Ativar o tema `neas-theme`.
 3. Publicar 15373 (renomear para "Início") e definir como página inicial; publicar 15374.
