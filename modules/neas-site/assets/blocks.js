@@ -49,7 +49,7 @@
 		} );
 	} );
 	registerBlock( 'neas/lecture-schedule', 'Programação completa de palestras' );
-	registerBlock( 'neas/past-lectures', 'Palestras anteriores (gravações)', function ( props ) {
+	registerBlock( 'neas/past-lectures', 'Gravações das palestras', function ( props ) {
 		return el( RangeControl, {
 			label: 'Quantas gravações mostrar',
 			min: 1,

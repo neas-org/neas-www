@@ -28,17 +28,17 @@ páginas e âncoras (`#palestras`, `#doe`…).
   - Cores (slugs): `blue` #0B6CA8 (principal), `blue-dark` #0A4A75, `purple` #3A3D78 (destaque),
     `ink` #1F2340, `yellow` #F6C324 (botão Pix), `light` #EEF5FB, `cream` #FFF7DC.
   - Ordem da página inicial (`patterns/home-page.php`): hero, opening-hours, upcoming-lectures
-    (com link "Assistir palestras anteriores"), activities, evangelization, donations, history, visit.
+    (com link "Assistir às gravações"), activities, evangelization, donations, history, visit.
     O vídeo dos 55 anos (YouTube fUZSHs-TJAk) não ficou bom na home: fica em destaque na página de história. O padrão `instagram` saiu da home (o Nilton
     prefere mostrar as gravações de palestras numa página própria).
   - Cabeçalho das páginas internas (modelos page/single/archive/index/search): trilha `neas/breadcrumb` + título,
     sem faixa colorida (`.neas-page-header`). As páginas não terminam com links de navegação ("→");
     a navegação fica na trilha e no menu do topo.
   - Menu do topo (`patterns/header.php`): A Casa ▸ (Nossa história, Auta de Souza, Nossa organização) · Atividades ·
-    Palestras ▸ (Programação, Palestras anteriores) · Evangelização (`/#evangelizacao`) · Contato (`/#visite`) · botão Doe com Pix.
+    Palestras ▸ (Programação `/palestras/`, Gravações `/gravacoes/`) · Evangelização (`/#evangelizacao`) · Contato (`/#visite`) · botão Doe com Pix.
     Menu e rodapé usam os endereços finais (`/neas/`, `/auta-de-souza/`, `/atividades-do-neas/`, `/nossa-organizacao/`).
   - `patterns/auta-de-souza.php` existe mas não é usado na home (o Nilton preferiu a seção "Nossa história").
-- `modules/neas-site/` — plugin (v2.4.0), slug `neas-site`; código em `includes/`
+- `modules/neas-site/` — plugin (v2.4.1), slug `neas-site`; código em `includes/`
   (`lectures.php`, `blocks.php`, `recordings.php`, `instagram.php`, `preview.php`):
   - Tipo de post `neas_lecture` (REST `wp/v2/lectures`, URL `/palestra/...`; título = tema; metas
     `neas_date` Y-m-d, `neas_time` H:i, `neas_speaker`, `neas_recording_url` = link do reel no Instagram),
@@ -82,7 +82,7 @@ páginas e âncoras (`#palestras`, `#doe`…).
 |---|---|
 | 15373 | "Início (novo)" — privada, slug `inicio` (`content/pages/inicio.html`) |
 | 15374 | "Palestras" — privada, slug `palestras` |
-| 15400 | "Palestras anteriores" — privada, slug `palestras-anteriores` |
+| 15400 | "Gravações das palestras" — privada, slug `gravacoes` (antes `palestras-anteriores`, nunca foi pública) |
 | 15405 | "Nossa história (nova versão)" — privada, slug `neas-nova` (vídeo 55 anos + linha do tempo com o texto original da pág. 45) |
 | 15418 | "Atividades do NEAS (nova versão)" — privada, slug `atividades-do-neas-nova` (cartões por grupo; horários conforme a tabela "Nossas atividades" de 2026-11-20) |
 | 15432 | "Nossa organização (nova versão)" — privada, slug `nossa-organizacao-nova` (pág. 62 + coordenadorias: organograma em blocos, Diretoria, 12 coordenadorias por área; nomes de 2017, o Nilton atualiza) |

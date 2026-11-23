@@ -393,7 +393,7 @@ function neas_render_instagram_page() {
 			<div class="notice notice-error"><p><strong>A última busca falhou:</strong> <?php echo esc_html( $status['error'] ); ?></p></div>
 		<?php endif; ?>
 
-		<p>O site busca sozinho, todo dia às <?php echo esc_html( str_replace( ':', 'h', NEAS_SYNC_TIME ) ); ?>, os vídeos (reels) do Instagram do NEAS. Cada gravação aparece em <a href="<?php echo esc_url( home_url( '/palestras-anteriores/' ) ); ?>">Palestras anteriores</a> junto da palestra cadastrada no mesmo dia. Se o vídeo certo não for encontrado, cole o link dele no cadastro da palestra.</p>
+		<p>O site busca sozinho, todo dia às <?php echo esc_html( str_replace( ':', 'h', NEAS_SYNC_TIME ) ); ?>, os vídeos (reels) do Instagram do NEAS. Cada gravação aparece em <a href="<?php echo esc_url( home_url( '/gravacoes/' ) ); ?>">Gravações das palestras</a> junto da palestra cadastrada no mesmo dia. Se o vídeo certo não for encontrado, cole o link dele no cadastro da palestra.</p>
 
 		<h2>Conexão</h2>
 		<table class="form-table" role="presentation">

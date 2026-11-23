@@ -91,7 +91,7 @@ function neas_register_blocks() {
 		array_merge(
 			$common,
 			array(
-				'title'           => 'Palestras anteriores (gravações)',
+				'title'           => 'Gravações das palestras',
 				'description'     => 'Palestras que já aconteceram e têm gravação, com o vídeo do Instagram.',
 				'icon'            => 'video-alt3',
 				'attributes'      => array(

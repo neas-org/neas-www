@@ -37,7 +37,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"neas-footer-links"} -->
-<p class="neas-footer-links"><a href="<?php echo esc_url( home_url( '/atividades-do-neas/' ) ); ?>">Atividades</a><br><a href="<?php echo esc_url( home_url( '/palestras/' ) ); ?>">Palestras</a><br><a href="<?php echo esc_url( home_url( '/palestras-anteriores/' ) ); ?>">Palestras anteriores</a><br><a href="<?php echo esc_url( home_url( '/#doe' ) ); ?>">Doações</a></p>
+<p class="neas-footer-links"><a href="<?php echo esc_url( home_url( '/atividades-do-neas/' ) ); ?>">Atividades</a><br><a href="<?php echo esc_url( home_url( '/palestras/' ) ); ?>">Palestras</a><br><a href="<?php echo esc_url( home_url( '/gravacoes/' ) ); ?>">Gravações das palestras</a><br><a href="<?php echo esc_url( home_url( '/#doe' ) ); ?>">Doações</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 

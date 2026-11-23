@@ -42,7 +42,7 @@ $neas_home_url = home_url( '/' );
 <!-- wp:navigation-link {"label":"Atividades","url":"<?php echo esc_url( home_url( '/atividades-do-neas/' ) ); ?>","kind":"custom"} /-->
 <!-- wp:navigation-submenu {"label":"Palestras","url":"<?php echo esc_url( home_url( '/palestras/' ) ); ?>","kind":"custom"} -->
 <!-- wp:navigation-link {"label":"Programação","url":"<?php echo esc_url( home_url( '/palestras/' ) ); ?>","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"Palestras anteriores","url":"<?php echo esc_url( home_url( '/palestras-anteriores/' ) ); ?>","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Gravações","url":"<?php echo esc_url( home_url( '/gravacoes/' ) ); ?>","kind":"custom"} /-->
 <!-- /wp:navigation-submenu -->
 <!-- wp:navigation-link {"label":"Evangelização","url":"<?php echo esc_url( home_url( '/#evangelizacao' ) ); ?>","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Contato","url":"<?php echo esc_url( home_url( '/#visite' ) ); ?>","kind":"custom"} /-->

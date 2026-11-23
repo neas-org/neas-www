@@ -130,7 +130,7 @@ function neas_render_lecture_meta_box( $post ) {
 		<label for="neas_recording_url"><strong>Link da gravação no Instagram</strong> (opcional)</label><br>
 		<input type="url" id="neas_recording_url" name="neas_recording_url" value="<?php echo esc_attr( $video ); ?>" placeholder="https://www.instagram.com/reel/..." style="width: 100%; font-size: 15px; padding: 6px 8px;">
 	</p>
-	<p class="neas-hint">Escreva o tema da palestra no título acima. Depois da data, a palestra sai sozinha da página inicial. Quando a gravação for publicada no Instagram, cole o link dela acima para aparecer em "Palestras anteriores".</p>
+	<p class="neas-hint">Escreva o tema da palestra no título acima. Depois da data, a palestra sai sozinha da página inicial. Quando a gravação for publicada no Instagram, cole o link dela acima para aparecer em "Gravações das palestras".</p>
 	<?php
 }
 

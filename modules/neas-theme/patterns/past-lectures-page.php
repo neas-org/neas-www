@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: Página de palestras anteriores (gravações)
+ * Title: Página de gravações das palestras
  * Slug: neas/past-lectures-page
  * Categories: neas
  * Block Types: core/post-content
@@ -17,5 +17,5 @@
 <!-- wp:neas/past-lectures /-->
 
 <!-- wp:paragraph {"className":"neas-arrow-link"} -->
-<p class="neas-arrow-link"><a href="https://www.instagram.com/neautadesouza/reels/">Ver todos os vídeos no Instagram →</a>   <a href="<?php echo esc_url( home_url( '/palestras/' ) ); ?>">Próximas palestras →</a></p>
+<p class="neas-arrow-link"><a href="https://www.instagram.com/neautadesouza/reels/">Ver todos os vídeos no Instagram →</a></p>
 <!-- /wp:paragraph -->
