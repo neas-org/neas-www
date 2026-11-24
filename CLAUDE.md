@@ -38,8 +38,8 @@ páginas e âncoras (`#palestras`, `#doe`…).
     Palestras ▸ (Programação `/palestras/`, Gravações `/gravacoes/`) · Evangelização (`/#evangelizacao`) · Contato (`/#visite`) · botão Doe com Pix.
     Menu e rodapé usam os endereços finais (`/neas/`, `/auta-de-souza/`, `/atividades-do-neas/`, `/nossa-organizacao/`).
   - `patterns/auta-de-souza.php` existe mas não é usado na home (o Nilton preferiu a seção "Nossa história").
-- `modules/neas-site/` — plugin (v2.6.1), slug `neas-site`; código em `includes/`
-  (`lectures.php`, `blocks.php`, `recordings.php`, `import.php`, `instagram.php`, `preview.php`, `redirects.php`):
+- `modules/neas-site/` — plugin (v2.7.0), slug `neas-site`; código em `includes/`
+  (`lectures.php`, `blocks.php`, `recordings.php`, `import.php`, `instagram.php`, `redirects.php`):
   - **Redirecionamentos** (`redirects.php`, 301): endereços antigos → novos (`/administracao/`, `/paletras-publicas/`,
     `/atendimento-fraterno/`, coordenadorias e `/cem/gem/` → `/nossa-organizacao/#coordenadorias`).
   - Tipo de post `neas_lecture` (REST `wp/v2/lectures`, URL `/palestra/...`; título = tema; metas
@@ -60,18 +60,13 @@ páginas e âncoras (`#palestras`, `#doe`…).
     início da palestra; reels não associados aparecem se a legenda tiver "por X sob a luz do tema Y".
     Tela Palestras → Instagram (colar chave, buscar agora, esconder vídeos). Player = embed do Instagram.
   - Fallback de `[instagram-feed]`: não mostra nada a visitantes enquanto o Smash Balloon não estiver instalado.
-  - **Modo prévia**: `?neas_preview=1` (cookie `neas_preview`) — para usuários logados com `edit_pages`,
-    troca o tema para `neas-theme`, usa a página `inicio` como página inicial e remove o prefixo "Privado:".
-    Visitantes não são afetados. `?neas_preview=0` sai. Na prévia, links para os endereços finais abrem as versões
-    "-nova" (`neas_preview_link_map()` em `preview.php`; inclua ali cada página nova). Há botão na barra de admin
-    ("Ver o site com o tema novo" / "Sair da prévia").
-- `content/pages/<slug>.html` — cópia do conteúdo (HTML de blocos) das páginas novas, exportada do site.
+- `content/pages/<slug>.html` — cópia do conteúdo (HTML de blocos) das páginas do site, com o slug de cada página.
+- `content/old-pages/` — conteúdo das páginas antigas antes do lançamento (45, 57, 62, 69 e a home antiga 14157).
 - `docs/post-audit.md` — levantamento dos 271 posts (2010–2018, quase todos registros de aulas do estudo da mediunidade;
   anexos perdidos). `content/posts-archive.json` guarda o texto de todos, para reaproveitar depois.
 - `docs/page-audit.md` — levantamento das páginas antigas (remodelar / substituídas / decidir / apagar
-  depois do lançamento). Nada é apagado antes do lançamento.
+  depois do lançamento). A limpeza foi feita em 2026-11-23.
 - `build.sh` — gera `dist/<módulo>.zip` (a pasta dentro do zip = slug que o WordPress usa).
-- `tools/migrate-names.py` — migração única dos nomes antigos (português) para os novos; apagar após o lançamento.
 
 ## Site em produção
 - WordPress 6.7.1, PHP 7.4.33 (LiteSpeed), pt_BR, fuso America/Recife. Tema antigo: BuildPress + SiteOrigin.
@@ -86,20 +81,15 @@ páginas e âncoras (`#palestras`, `#doe`…).
 ### IDs importantes
 | ID | O quê |
 |---|---|
-| 15373 | "Início (novo)" — privada, slug `inicio` (`content/pages/inicio.html`) |
-| 15374 | "Palestras" — privada, slug `palestras` |
-| 15400 | "Gravações das palestras" — privada, slug `gravacoes` (antes `palestras-anteriores`, nunca foi pública) |
-| 15405 | "Nossa história (nova versão)" — privada, slug `neas-nova` (vídeo 55 anos + linha do tempo com o texto original da pág. 45) |
-| 15418 | "Atividades do NEAS (nova versão)" — privada, slug `atividades-do-neas-nova` (cartões por grupo; horários conforme a tabela "Nossas atividades" de 2026-11-20) |
-| 15432 | "Nossa organização (nova versão)" — privada, slug `nossa-organizacao-nova` (pág. 62 + coordenadorias: organograma em blocos, Diretoria, 12 coordenadorias por área; nomes de 2017, o Nilton atualiza) |
-| 45 | Página antiga "NEAS" (`/neas/`, pública; 6 fotos de 2017 quebradas) |
-| 15384 | "Auta de Souza (nova versão)" — privada, slug `auta-de-souza-nova` (retrato + texto original da pág. 57) |
+| 15373 | "Início" — página inicial, slug `inicio` (`content/pages/inicio.html`) |
+| 45 | "Nossa história" — `/neas/` (vídeo dos 55 anos + linha do tempo; `neas.html`) |
+| 57 | "Auta de Souza" — `/auta-de-souza/` (retrato + texto original) |
+| 69 | "Atividades do NEAS" — `/atividades-do-neas/` (cartões por grupo; horários da tabela "Nossas atividades" de 2026-11-20) |
+| 62 | "Nossa organização" — `/nossa-organizacao/` (organograma em blocos, Diretoria, coordenadorias por área) |
+| 15374 | "Palestras" (no menu: Programação) — `/palestras/` |
+| 15400 | "Gravações das palestras" — `/gravacoes/` |
 | 15383 | Mídia: retrato de Auta de Souza |
-| 57 | Página antiga "Auta de Souza" (pública; foto de 2017 quebrada) |
-| 14157 | Página inicial antiga "01 - Início" |
-| 15395–15398 | Palestras cadastradas (tipo `neas_lecture`; export em `content/lectures.json`) |
-| 15452–15473 | Palestras de 24/11 a 31/12/2026, importadas da planilha "GRADE 2026.xlsx" em 2026-11-23 |
-| 15377–15380 | Palestras antigas (tipo `palestra`), na lixeira |
+| 15395–15398, 15452–15473 | Palestras cadastradas (tipo `neas_lecture`); as de 24/11 a 31/12/2026 vieram da planilha "GRADE 2026.xlsx" |
 
 - Pix (BR Code validado, CRC ok):
   `00020126430014br.gov.bcb.pix0114097901550001430203Pix5204000053039865802BR5925NUCLEO ESPIRITA AUTA DE S6006RECIFE62290525LucTDucLux5a6ZV8T4koNXgKS63046F4F`
@@ -112,43 +102,24 @@ páginas e âncoras (`#palestras`, `#doe`…).
   além dos ingressos do EME 2025, das duplicadas 12678/12679/12687 e das páginas do PagSeguro 12680–12682. Até 2026-10 havia
   doações pelo cartão; hoje só o Pix aparece no site. Política de privacidade 12683 (modelo em inglês) também privada.
 - Ideias para depois do lançamento: "Materiais de estudo" (central de downloads organizada por tipo de estudo, reaproveitando o
-  Curso de Passe 2019 e os ciclos do GEM); política de privacidade (LGPD) — o Nilton não quer agora.
+  vídeos do Curso de Passe 2019, que estão no canal do YouTube do NEAS); política de privacidade (LGPD) — o Nilton não quer agora;
+  eventos da casa num carrossel junto da próxima palestra (tipo "Eventos" com arte, datas de divulgação/evento, link de inscrição;
+  proposta aceita, fica para 2027).
 - Receber do Nilton: estatuto e regimentos internos em PDF (os de 2017/2018 sumiram do servidor) para a página Nossa organização; QR code do Pix (seção Doações), foto dos trabalhadores (seção "Nossa história"),
-  fotos melhores da história (as da pág. 15405 foram recortadas dos slides do vídeo dos 40 anos, baixa resolução),
+  fotos melhores da história (as da pág. 45 foram recortadas dos slides do vídeo dos 40 anos, baixa resolução),
   prints do site da FEB (febnet.org.br) como inspiração.
 - Após mudanças no tema/plugin: `./build.sh` e o Nilton envia o zip em Plugins/Temas → Adicionar novo →
   Enviar → "Substituir o atual pelo enviado".
-- **Migração para os nomes em inglês (v2.0.0)** — aplicada em 2026-11-18: plugin `neas-site` ativo
-  (o `neas-funcionalidades` foi apagado), tema `neas-theme` instalado e inativo, páginas e palestras
-  atualizadas. Falta: o Nilton validar a prévia; depois apagar o tema antigo `neas` (mantido por
-  segurança) e `tools/migrate-names.py`.
 
-## Lançamento (2026-11-23)
-Feito: backup (Nilton), tema `neas-theme` ativado (Nilton), SiteOrigin Page Builder desativado, conteúdo passado para as
-páginas originais (15405 → 45 "Nossa história", 15384 → 57, 15418 → 69, 15432 → 62 "Nossa organização" com slug
-`nossa-organizacao`), 15373 publicada como "Início" e definida como página inicial, 15374 e 15400 publicadas.
-Cópia do conteúdo antigo das páginas 45, 57, 62, 69 e 14157 em `content/old-pages/`.
-
-**Desde o lançamento, as páginas de verdade são 45, 57, 62 e 69** (as cópias 15384, 15405, 15418 e 15432 continuam
-privadas até a limpeza; `content/pages/<slug>-nova.html` corresponde a elas). Antes de editar, baixe da página de verdade.
-
-Falta:
-1. O Nilton enviar o plugin v2.6.0 (redirecionamentos).
-2. Limpeza (nada foi apagado ainda): cópias "-nova", página inicial antiga 14157, demonstrações do BuildPress (páginas e
-   posts), itens do levantamento marcados para sair; desinstalar BuildPress, SiteOrigin e SiteOrigin Widgets Bundle;
-   apagar `/grissom/` (WP Staging) e `tools/migrate-names.py`; o modo prévia (`preview.php`) pode sair.
-3. Segurança: novo token do Instagram só com `instagram_basic`; revogar a senha de aplicativo exposta; PHP 7.4 → atual.
-
-## Checklist do lançamento (original)
-1. Backup (Backuply).
-2. Ativar o tema `neas-theme`.
-3. Publicar 15373 (renomear para "Início") e definir como página inicial; publicar 15374.
-4. Passar o conteúdo de 15384 → 57, 15405 → 45, 15418 → 69 e 15432 → 62 (Administração; decidir se o endereço vira `/nossa-organizacao/`); apagar 15384, 15405, 15418 e 15432.
-   A 62 passa a ter o slug `nossa-organizacao` (o menu já aponta para lá); redirecionar `/administracao/` (o WordPress não redireciona slug antigo de página).
-   Redirecionar `/atendimento-fraterno/` → `/atividades-do-neas/#atendimento` e as páginas das coordenadorias (`/ccg/`, `/ceme/`, `/cesde/`, `/cecj/`, `/ced/`, `/cae-2/`, `/caps/`, `/ctg/`, `/cpt/`, `/cem/`, `/cem/gem/`) para `#coordenadorias`.
-5. Redirecionar `/paletras-publicas/` → `/palestras/`.
-6. Instalar e conectar Smash Balloon Instagram Feed (@neautadesouza) e trocar o shortcode pelo bloco.
-7. Desativar BuildPress e SiteOrigin. O WooCommerce fica (doações).
-8. Apagar a cópia do WP Staging em `/grissom/`.
-9. Sugerir atualizar o PHP (7.4 está sem suporte).
-10. Opcional: revogar a senha de aplicativo usada no desenvolvimento.
+## Lançamento e limpeza (2026-11-23)
+- Lançado: tema `neas-theme` ativado, conteúdo novo nas páginas originais (45, 57, 62 com slug novo, 69), "Início" como página
+  inicial, Programação e Gravações publicadas, redirecionamentos dos endereços antigos (`redirects.php`).
+- Limpeza (lixeira do WordPress; backups do Nilton antes e depois do lançamento): as 4 cópias "(nova versão)", as homes antigas,
+  páginas e portfólio de demonstração do BuildPress, avisos antigos, coordenadorias, Atendimento Fraterno, Palestras Públicas,
+  Curso de Passe 2019, CEM/GEM e ciclos, e os 271 posts (texto em `content/posts-archive.json`).
+- Plugins do tema antigo excluídos pelo Nilton (SiteOrigin, widgets, Portfolio, Breadcrumb NavXT, List category posts, Master
+  Slider, ACF Repeater, Mailchimp). Ficam: Akismet, Backuply, GoSMTP, Loginizer, Yoast, Enhanced Media Library, FileOrganizer,
+  WooCommerce + Mercado Pago (loja privada) e **WP Staging, que o Nilton usa para backup** (não remover). PagSeguro está
+  inativo, ainda instalado.
+- Falta (Nilton): apagar o tema BuildPress (Twenty Twenty-Four fica como reserva); esvaziar a lixeira depois de 30 dias.
+- Segurança: novo token do Instagram só com `instagram_basic`; revogar a senha de aplicativo exposta; PHP 7.4 → atual.
