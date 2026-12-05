@@ -38,14 +38,20 @@ páginas e âncoras (`#palestras`, `#doe`…).
     Palestras ▸ (Programação `/palestras/`, Gravações `/gravacoes/`) · Evangelização (`/#evangelizacao`) · Contato (`/#visite`) · botão Doe com Pix.
     Menu e rodapé usam os endereços finais (`/neas/`, `/auta-de-souza/`, `/atividades-do-neas/`, `/nossa-organizacao/`).
   - `patterns/auta-de-souza.php` existe mas não é usado na home (o Nilton preferiu a seção "Nossa história").
-- `modules/neas-site/` — plugin (v2.7.0), slug `neas-site`; código em `includes/`
-  (`lectures.php`, `blocks.php`, `recordings.php`, `import.php`, `instagram.php`, `redirects.php`):
+- `modules/neas-site/` — plugin (v2.8.1), slug `neas-site`; código em `includes/`
+  (`lectures.php`, `blocks.php`, `recordings.php`, `import.php`, `stories.php`, `instagram.php`, `redirects.php`):
+  - **Stories automáticos** (`stories.php`): caixa "Story no Instagram" no cadastro da palestra (meta `neas_story_image` = ID da
+    mídia). WP-Cron a cada 5 min (`neas_story_check`) publica a imagem como story 24h antes do **fim** (início + 1h de duração − 24h; o story some quando a palestra termina) (Graph API: `/{ig}/media`
+    com `media_type=STORIES` + `/media_publish`; PNG vira uma cópia JPG). 3 tentativas; depois e-mail para o `admin_email`.
+    Metas de controle: `neas_story_status` (published/error), `neas_story_published`, `neas_story_error`, `neas_story_attempts`,
+    `neas_story_media`. Coluna "Story" na lista e botão "Publicar story agora". Story já publicado nunca é republicado.
   - **Redirecionamentos** (`redirects.php`, 301): endereços antigos → novos (`/administracao/`, `/paletras-publicas/`,
     `/atendimento-fraterno/`, coordenadorias e `/cem/gem/` → `/nossa-organizacao/#coordenadorias`).
   - Tipo de post `neas_lecture` (REST `wp/v2/lectures`, URL `/palestra/...`; título = tema; metas
     `neas_date` Y-m-d, `neas_time` H:i, `neas_speaker`, `neas_recording_url` = link do reel no Instagram),
     editor clássico com caixa "Dados da palestra",
-    colunas no admin.
+    colunas no admin. Lista do painel: próximas primeiro (a mais próxima no topo), depois as já realizadas (mais recente
+    primeiro, esmaecidas, "· já realizada" na data); clicar em "Data" ordena só por data.
   - **Importar planilha** (`import.php`, Palestras → Importar planilha): lê o .xlsx da grade anual (abas "Nov26", "Dez26"…;
     só o primeiro bloco de colunas "DT / HR" · "EXPOSITORES" · "TÍTULO"; instituição na linha de baixo vira "Nome (FEP)"),
     .csv ou linhas coladas; prévia editável; mesma data+horário atualiza em vez de duplicar. Sem dependências (ZipArchive + DOM).
@@ -95,8 +101,11 @@ páginas e âncoras (`#palestras`, `#doe`…).
   `00020126430014br.gov.bcb.pix0114097901550001430203Pix5204000053039865802BR5925NUCLEO ESPIRITA AUTA DE S6006RECIFE62290525LucTDucLux5a6ZV8T4koNXgKS63046F4F`
 
 ## Pendências
-- Token do Instagram ainda com permissões a mais (publicar, mensagens, anúncios): gerar um só com
-  `instagram_basic`, trocar no `.env` e na tela Palestras → Instagram, revogar o antigo.
+- Token do Instagram ainda com permissões a mais (mensagens, anúncios, comentários): gerar um com **`instagram_basic` +
+  `instagram_content_publish`** (a publicação é usada pelos stories automáticos), trocar no `.env` e na tela Palestras → Instagram,
+  revogar o antigo.
+- Cron de verdade na hospedagem (cPanel → Cron Jobs, a cada 5 min): `wget -q -O - "https://www.neas.org.br/wp-cron.php?doing_wp_cron" >/dev/null 2>&1`.
+  Sem ele, o WP-Cron só roda quando alguém visita o site e os stories/sincronização podem atrasar.
 - **Loja (WooCommerce) privada desde 2026-11-23**, a pedido do Nilton: produtos "Doações" e "Mensalidade do associado",
   vitrine 12755 (`/mensalidades-e-doacoes/` redireciona para `/#doe`), carrinho 12722, finalizar compra 12745, minha conta 306,
   além dos ingressos do EME 2025, das duplicadas 12678/12679/12687 e das páginas do PagSeguro 12680–12682. Até 2026-10 havia
@@ -122,4 +131,4 @@ páginas e âncoras (`#palestras`, `#doe`…).
   WooCommerce + Mercado Pago (loja privada) e **WP Staging, que o Nilton usa para backup** (não remover). PagSeguro está
   inativo, ainda instalado.
 - Falta (Nilton): apagar o tema BuildPress (Twenty Twenty-Four fica como reserva); esvaziar a lixeira depois de 30 dias.
-- Segurança: novo token do Instagram só com `instagram_basic`; revogar a senha de aplicativo exposta; PHP 7.4 → atual.
+- Segurança: novo token do Instagram só com `instagram_basic` + `instagram_content_publish`; revogar a senha de aplicativo exposta; PHP 7.4 → atual.

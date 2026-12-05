@@ -212,6 +212,9 @@ add_action(
 		$value = get_post_meta( $post_id, $column, true );
 		if ( 'neas_date' === $column && $value ) {
 			$value = neas_weekday( $value, true ) . ', ' . mysql2date( 'd/m/Y', $value );
+			if ( get_post_meta( $post_id, 'neas_date', true ) < current_time( 'Y-m-d' ) ) {
+				$value .= ' · já realizada';
+			}
 		}
 		if ( 'neas_recording_url' === $column ) {
 			$value = $value ? '✓' : '';
@@ -237,12 +240,74 @@ add_action(
 			return;
 		}
 		$orderby = $query->get( 'orderby' );
-		if ( ! $orderby || 'neas_date' === $orderby ) {
+		if ( 'neas_date' === $orderby ) {
+			// Clicked on the "Data" column: plain date order.
 			$query->set( 'meta_key', 'neas_date' );
 			$query->set( 'orderby', 'meta_value' );
-			if ( ! $query->get( 'order' ) || ! isset( $_GET['order'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			if ( ! isset( $_GET['order'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 				$query->set( 'order', 'DESC' );
 			}
+		} elseif ( ! $orderby ) {
+			// Default: upcoming lectures first (soonest on top), then past ones (most recent first).
+			$query->set(
+				'meta_query',
+				array(
+					'neas_date_clause' => array(
+						'key'     => 'neas_date',
+						'compare' => 'EXISTS',
+					),
+				)
+			);
+			$query->set( 'neas_upcoming_first', true );
+		}
+	}
+);
+
+add_filter(
+	'posts_orderby',
+	function ( $orderby, $query ) {
+		if ( ! $query->get( 'neas_upcoming_first' ) || ! $query->meta_query ) {
+			return $orderby;
+		}
+		$clauses = $query->meta_query->get_clauses();
+		if ( empty( $clauses['neas_date_clause']['alias'] ) ) {
+			return $orderby;
+		}
+		global $wpdb;
+		$date  = $clauses['neas_date_clause']['alias'] . '.meta_value';
+		$today = current_time( 'Y-m-d' );
+		return $wpdb->prepare(
+			"({$date} < %s) ASC, CASE WHEN {$date} >= %s THEN {$date} END ASC, {$date} DESC, {$wpdb->posts}.post_date DESC", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the alias comes from WP_Meta_Query.
+			$today,
+			$today
+		);
+	},
+	10,
+	2
+);
+
+// Past lectures look faded in the list, so the upcoming ones stand out.
+add_filter(
+	'post_class',
+	function ( $classes, $class, $post_id ) {
+		if ( is_admin() && NEAS_LECTURE_POST_TYPE === get_post_type( $post_id ) ) {
+			$date = get_post_meta( $post_id, 'neas_date', true );
+			if ( $date && $date < current_time( 'Y-m-d' ) ) {
+				$classes[] = 'neas-lecture-past';
+			}
+		}
+		return $classes;
+	},
+	10,
+	3
+);
+
+add_action(
+	'admin_head-edit.php',
+	function () {
+		$screen = get_current_screen();
+		if ( $screen && NEAS_LECTURE_POST_TYPE === $screen->post_type ) {
+			echo '<style>.neas-lecture-past td, .neas-lecture-past th { opacity: .55; } .neas-lecture-past:hover td, .neas-lecture-past:hover th { opacity: 1; }</style>';
 		}
 	}
 );
